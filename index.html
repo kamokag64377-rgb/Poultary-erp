@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Poultry ERP System</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>🐔 Poultry ERP System</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('employees')">Employees</button>
+<button onclick="show('attendance')">Attendance</button>
+<button onclick="show('payroll')">Payroll</button>
+<button onclick="show('production')">Production</button>
+<button onclick="show('inventory')">Inventory</button>
+<button onclick="show('sales')">Sales</button>
+<button onclick="show('expenses')">Expenses</button>
+</nav>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="page">
+<h2>Dashboard</h2>
+<div id="stats"></div>
+</div>
+
+<!-- EMPLOYEES -->
+<div id="employees" class="page">
+<h2>Employees</h2>
+<input id="empName" placeholder="Name">
+<input id="empDesig" placeholder="Designation">
+<input id="empSalary" placeholder="Salary">
+<button onclick="addEmployee()">Add</button>
+<div id="empList"></div>
+</div>
+
+<!-- ATTENDANCE -->
+<div id="attendance" class="page">
+<h2>Attendance</h2>
+<input type="date" id="attDate">
+<input id="attEmp" placeholder="Employee Name">
+<select id="attStatus">
+<option>Present</option>
+<option>Absent</option>
+</select>
+<button onclick="saveAttendance()">Save</button>
+</div>
+
+<!-- PAYROLL -->
+<div id="payroll" class="page">
+<h2>Payroll</h2>
+<input id="pName" placeholder="Employee Name">
+<input id="pSalary" placeholder="Monthly Salary">
+From <input type="date" id="pFrom">
+To <input type="date" id="pTo">
+<button onclick="calcDays()">Days</button>
+<input id="pDays" readonly>
+
+<input id="pAllow" placeholder="Allowance">
+<input id="pAdv" placeholder="Advance">
+
+<button onclick="calcSalary()">Calculate</button>
+<input id="pNet" readonly>
+
+<button onclick="savePayroll()">Save</button>
+
+<div id="payrollList"></div>
+</div>
+
+<!-- PRODUCTION -->
+<div id="production" class="page">
+<h2>Production</h2>
+<input type="date" id="prodDate">
+<input id="eggs" placeholder="Eggs">
+<input id="feed" placeholder="Feed Used">
+<input id="mort" placeholder="Mortality">
+<button onclick="saveProduction()">Save</button>
+</div>
+
+<!-- INVENTORY -->
+<div id="inventory" class="page">
+<h2>Inventory</h2>
+<input id="itemName" placeholder="Item">
+<input id="qty" placeholder="Quantity">
+<button onclick="addInventory()">Add</button>
+<div id="invList"></div>
+</div>
+
+<!-- SALES -->
+<div id="sales" class="page">
+<h2>Sales</h2>
+<input id="saleItem" placeholder="Item">
+<input id="saleQty" placeholder="Qty">
+<input id="saleRate" placeholder="Rate">
+<button onclick="saveSale()">Save</button>
+</div>
+
+<!-- EXPENSES -->
+<div id="expenses" class="page">
+<h2>Expenses</h2>
+<input id="expType" placeholder="Type">
+<input id="expAmt" placeholder="Amount">
+<button onclick="saveExpense()">Save</button>
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
